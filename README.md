@@ -72,6 +72,7 @@ backend/database.py          connects to PostgreSQL and saves the DTOs
 backend/queries.py           SQL queries that return DTOs, for the web app and the chat
 backend/chatbot.py           question + summary tables -> AI answer
 frontend/app.py              the web app and its menu
+frontend/project_card.html   the card above the header that links to GitHub
 frontend/analysis_page.py    numbers, charts and tables
 frontend/chat_page.py        the chat
 data/input/                  the 5 Excel files

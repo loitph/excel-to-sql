@@ -1,0 +1,39 @@
+<style>
+  .project-card { display: block; width: 260px; max-width: 100%; color: inherit; text-decoration: none; }
+  .project-card:hover, .project-card:visited { color: inherit; text-decoration: none; }
+  .project-card:focus-visible { outline: 3px solid #257de0; outline-offset: 6px; border-radius: 12px; }
+
+  /* A spreadsheet whose filled cells form a chart. A # must be written as %23 in the picture. */
+  .project-card .cover { position: relative; display: block; height: 104px; overflow: hidden; border-radius: 12px; }
+  .project-card .cover::before {
+    content: ""; position: absolute; inset: 0; transition: transform .35s ease;
+    background: center / cover url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 104'%3E%3Cpath fill='%23e6f0fc' d='M0 0h260v104H0z'/%3E%3Cpath fill='%23257de0' d='M26 78h26v26H26zM52 65h26v39H52zM78 78h26v26H78zM104 52h26v52h-26zM130 65h26v39h-26zM156 39h26v65h-26zM182 52h26v52h-26z'/%3E%3Cpath fill='%23f47230' d='M208 26h26v78h-26z'/%3E%3Cpath stroke='%23fff' stroke-width='1.5' d='M0 13h260M0 26h260M0 39h260M0 52h260M0 65h260M0 78h260M0 91h260M26 0v104M52 0v104M78 0v104M104 0v104M130 0v104M156 0v104M182 0v104M208 0v104M234 0v104'/%3E%3C/svg%3E");
+  }
+  .project-card:hover .cover::before, .project-card:focus-visible .cover::before { transform: scale(1.08); }
+
+  .project-card .open {
+    position: absolute; top: 8px; left: 8px; display: flex; align-items: center; height: 28px; padding: 0 6px;
+    border-radius: 14px; background: #fff; color: #1f2937; font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .project-card .open::before {
+    content: ""; width: 16px; height: 16px;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231f2937' d='M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'/%3E%3C/svg%3E");
+  }
+  .project-card .open-label { max-width: 0; overflow: hidden; transition: max-width .3s ease, margin .3s ease; }
+  .project-card:hover .open-label, .project-card:focus-visible .open-label { max-width: 110px; margin: 0 4px 0 6px; }
+
+  .project-card .author { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: #1d6bc4; font-size: 14px; font-weight: 600; }
+  .project-card .author img { width: 22px; height: 22px; border-radius: 50%; }
+  .project-card .title { display: block; margin-top: 4px; font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .project-card:hover .title { text-decoration: underline; text-underline-offset: 3px; }
+  .project-card .description { display: block; margin-top: 2px; color: #55606e; font-size: 14px; line-height: 1.4; }
+
+  @media (prefers-reduced-motion: reduce) { .project-card *, .project-card *::before { transition: none !important; } }
+</style>
+
+<a class="project-card" href="https://github.com/loitph/excel-to-sql" target="_blank" rel="noopener">
+  <span class="cover"><span class="open"><span class="open-label">Open on GitHub</span></span></span>
+  <span class="author"><img src="https://github.com/loitph.png?size=80" alt="">loitph</span>
+  <span class="title">Excel Insights</span>
+  <span class="description">Turns Excel sales files into a dashboard you can chat with.</span>
+</a>
