@@ -1,0 +1,14 @@
+[server]
+address = "0.0.0.0"           # listen on every address inside the container. compose.yaml lets only this computer in
+headless = true               # print the link instead of asking for an email on the first run
+
+[browser]
+serverAddress = "localhost"   # the link that the log prints
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#257de0"

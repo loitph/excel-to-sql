@@ -1,0 +1,44 @@
+x-database-url: &database-url
+  DATABASE_URL: postgresql://${POSTGRES_USER:-insights}:${POSTGRES_PASSWORD:-insights}@db:5432/${POSTGRES_DB:-insights}
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-insights}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-insights}
+      POSTGRES_DB: ${POSTGRES_DB:-insights}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  analysis:
+    build: .
+    command: ["python", "backend/analysis.py"]
+    environment:
+      <<: *database-url
+    volumes:
+      - ./data/input:/app/data/input:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      <<: *database-url
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      analysis:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:
